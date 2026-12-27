@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آفاق | موسوعة المعرفة</title>
+<meta name="claude:search" content="آفاق موسوعة عربية مصغرة للتاريخ والجغرافيا والحضارات. فيها مقالات قصيرة وخط زمني وبحث واختبار معلومات ومقالات محفوظة، بتصميم كحلي وذهبي.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1428;--s:#121f3a;--g:#c9a45c;--t:#f3ecdc;--m:#a9b0c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.9 Tajawal,sans-serif}
+h1,h2,h3{font-family:Amiri,serif;line-height:1.5;margin:.4em 0}
+h1{font-size:clamp(2.2rem,8vw,4.5rem)}
+a{color:inherit;text-decoration:none}
+nav{display:flex;gap:18px;overflow-x:auto;padding:12px 5vw;border-bottom:1px solid #c9a45c44;white-space:nowrap}
+nav b{color:var(--g);font:700 1.3rem Amiri,serif}
+main{max-width:1000px;margin:auto;padding:20px 5vw 60px;min-height:80vh}
+.hero{text-align:center;padding:12vh 0 8vh;background:radial-gradient(circle at 50% 130%,#2b5a8c 0 30%,#c9a45c55 31%,transparent 55%)}
+.btn{display:inline-block;border:1px solid var(--g);background:none;color:var(--t);padding:8px 22px;margin:5px;font:inherit;cursor:pointer;border-radius:3px}
+.btn.f,.btn:hover{background:var(--g);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{display:block;background:var(--s);border-top:3px solid var(--g);padding:14px 18px}
+.card:hover{background:#1a2c50}
+small{color:var(--m)}
+input{width:100%;padding:12px;background:var(--s);color:var(--t);border:1px solid var(--g);font:inherit}
+.time{border-right:2px solid var(--g);padding-right:18px}
+</style>
+</head>
+<body>
+<nav><b><a href="#home">آفاق</a></b><a href="#civ">الحضارات</a><a href="#geo">الجغرافيا</a><a href="#time">الخط الزمني</a><a href="#search">البحث</a><a href="#quiz">الاختبار</a><a href="#saved">المحفوظات</a></nav>
+<main id="v"></main>
+<script>
+const B='https://www.britannica.com/';
+// [id, category, title, intro, [[heading, text]], source path]
+const A=[
+['egypt','civ','مصر القديمة','حضارة قامت على ضفاف النيل.',[['الموقع','امتدت على طول وادي النيل ودلتاه، وكان فيضان النهر أساس الزراعة.'],['الحكم','حكمها الفراعنة، وتوحدت مصر العليا والسفلى نحو 3100 ق.م.'],['الإنجازات','الأهرامات، والكتابة الهيروغليفية، وتقدم في الطب والفلك.']],'place/ancient-Egypt'],
+['meso','civ','بلاد الرافدين','أرض المدن الأولى بين دجلة والفرات.',[['الموقع','تقع أساساً في العراق الحالي.'],['المجتمع','دول مدن مثل أور وأوروك، ثم إمبراطوريات أكد وبابل وآشور.'],['الإنجازات','الكتابة المسمارية وشريعة حمورابي.']],'place/Mesopotamia-historical-region-Asia'],
+['carthage','civ','قرطاج','قوة بحرية على الساحل التونسي.',[['النشأة','أسسها فينيقيون من صور، والتاريخ التقليدي للتأسيس 814 ق.م.'],['الاقتصاد','تجارة بحرية واسعة في غرب المتوسط.'],['السقوط','دمرتها روما سنة 146 ق.م بعد الحروب البونيقية.']],'place/Carthage-ancient-city-Tunisia'],
+['rome','civ','روما','من مدينة صغيرة إلى إمبراطورية حول المتوسط.',[['المراحل','ملكية، ثم جمهورية، ثم إمبراطورية منذ 27 ق.م.'],['الإنجازات','القانون والطرق وقنوات المياه.'],['السقوط','انتهت الإمبراطورية الغربية سنة 476م.']],'place/ancient-Rome'],
+['islam','civ','الحضارة الإسلامية','علم وعمران من الأندلس إلى آسيا الوسطى.',[['البداية','بدأ التقويم الهجري بهجرة 622م.'],['العلوم','الخوارزمي في الجبر، وابن الهيثم في البصريات، وابن خلدون في العمران.'],['العمارة','المساجد والمدارس والزخرفة الهندسية.']],'topic/Islamic-world'],
+['sahara','geo','الصحراء الكبرى','أكبر الصحاري الحارة في العالم.',[['الامتداد','تغطي معظم شمال إفريقيا، ومنها الجزء الأكبر من الجزائر.'],['حقيقة','كانت في فترات قديمة أكثر خضرة، وتشهد على ذلك رسوم طاسيلي ناجر.']],'place/Sahara-desert-Africa'],
+['nile','geo','نهر النيل','شريان الحياة في شمال شرق إفريقيا.',[['المسار','يجري شمالاً إلى البحر المتوسط، ورافداه الرئيسيان النيل الأبيض والأزرق.'],['الأهمية','يُعد غالباً أطول أنهار العالم، مع جدل حول مقارنته بالأمازون.']],'place/Nile-River'],
+['algeria','geo','الجزائر','أكبر دولة إفريقية مساحةً.',[['أرقام','عاصمتها الجزائر، ومساحتها نحو 2.38 مليون كم².'],['التضاريس','سهول ساحلية، والأطلس التلي والصحراوي، ثم الصحراء.'],['مواقع أثرية','تيمقاد وجميلة وتيبازة وطاسيلي ناجر.']],'place/Algeria']];
+const T=[['نحو 3200 ق.م','ظهور الكتابة في بلاد الرافدين'],['نحو 3100 ق.م','توحيد مصر'],['146 ق.م','سقوط قرطاج'],['476م','نهاية الإمبراطورية الرومانية الغربية'],['622م','الهجرة النبوية'],['1453م','فتح القسطنطينية'],['1492م','وصول كولومبوس إلى الأمريكتين'],['1789م','الثورة الفرنسية'],['1945م','نهاية الحرب العالمية الثانية'],['1962م','استقلال الجزائر'],['1969م','أول هبوط بشري على القمر']];
+const Q=[['متى دمرت روما قرطاج؟',['146 ق.م','476م','814 ق.م'],'انتهت الحرب البونيقية الثالثة بتدميرها.'],['ما عاصمة الإمبراطورية التي فُتحت سنة 1453م؟',['القسطنطينية','روما','أثينا'],'فتحها العثمانيون بقيادة محمد الفاتح.'],['أي كتابة ظهرت في بلاد الرافدين؟',['المسمارية','الهيروغليفية','اللاتينية'],'كانت تُنقش على ألواح الطين.'],['من صاحب «المقدمة»؟',['ابن خلدون','ابن الهيثم','الخوارزمي'],'تناول فيها علم العمران.']];
+const $=document.getElementById('v');
+let saved=[];try{saved=JSON.parse(localStorage.getItem('afaq'))||[]}catch(e){}
+let qi=0,score=0;
+const cards=l=>'<div class="grid">'+l.map(a=>`<a class="card" href="#a-${a[0]}"><h3>${a[2]}</h3><p>${a[3]}</p></a>`).join('')+'</div>';
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function find(q){const x=norm(q.trim());document.getElementById('r').innerHTML=cards(A.filter(a=>norm(JSON.stringify(a)).includes(x)))||''; if(!document.querySelector('#r .card'))document.getElementById('r').textContent='لا توجد نتائج. جرّب: قرطاج أو النيل.'}
+function quiz(){
+ if(qi>=Q.length){$.innerHTML=`<h2>نتيجتك ${score} من ${Q.length}</h2><button class="btn f" onclick="qi=score=0;quiz()">أعد الاختبار</button>`;return}
+ const q=Q[qi],o=q[1].map((t,i)=>[t,i]).sort(()=>Math.random()-.5);
+ $.innerHTML=`<small>السؤال ${qi+1} من ${Q.length}</small><h2>${q[0]}</h2>`+o.map(x=>`<button class="btn" onclick="answer(${x[1]})">${x[0]}</button>`).join('')+'<p id="fb"></p>'}
+function answer(i){
+ const q=Q[qi];if(i===0)score++;
+ $.querySelectorAll('.btn').forEach(b=>b.disabled=true);
+ document.getElementById('fb').innerHTML=`${i===0?'إجابة صحيحة.':'الصواب: '+q[1][0]+'.'} ${q[2]}<br><button class="btn f" onclick="qi++;quiz()">التالي</button>`}
+function save(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem('afaq',JSON.stringify(saved))}catch(e){}route()}
+function surprise(){location.hash='a-'+A[Math.random()*A.length|0][0]}
+function route(){
+ const h=location.hash.slice(1)||'home';
+ if(h.startsWith('a-')){const a=A.find(x=>x[0]===h.slice(2));if(a){
+  $.innerHTML=`<h1>${a[2]}</h1><p>${a[3]}</p><small>قراءة دقيقة واحدة</small><br><button class="btn" onclick="save('${a[0]}')">${saved.includes(a[0])?'إزالة من المحفوظات':'احفظ المقال'}</button>`+a[4].map(s=>`<h2>${s[0]}</h2><p>${s[1]}</p>`).join('')+`<p><small>للتوسع (Britannica): <span dir="ltr">${B+a[5]}</span></small></p>`;scrollTo(0,0);return}}
+ if(h==='civ'||h==='geo')$.innerHTML=`<h1>${h==='civ'?'الحضارات':'الجغرافيا'}</h1>`+cards(A.filter(a=>a[1]===h));
+ else if(h==='time')$.innerHTML='<h1>الخط الزمني</h1><div class="time">'+T.map(t=>`<h3>${t[0]}</h3><p>${t[1]}</p>`).join('')+'</div>';
+ else if(h==='search'){$.innerHTML='<h1>البحث</h1><input aria-label="ابحث" placeholder="اكتب اسم حضارة أو مكان" oninput="find(this.value)"><div id="r" style="margin-top:14px"></div>';find('')}
+ else if(h==='quiz'){qi=score=0;quiz()}
+ else if(h==='saved'){const l=A.filter(a=>saved.includes(a[0]));$.innerHTML='<h1>المحفوظات</h1>'+(l.length?cards(l):'<p>افتح أي مقال واضغط «احفظ المقال».</p>')}
+ else{const d=Math.floor(Date.now()/864e5);$.innerHTML=`<div class="hero"><h1>العالم أوسع مما تتخيل...</h1><p>رحلة معرفية عبر التاريخ والجغرافيا والحضارات.</p><a class="btn f" href="#civ">ابدأ رحلة الاستكشاف</a><button class="btn" onclick="surprise()">فاجئني</button></div><h2>اكتشاف اليوم</h2>${cards([A[d%A.length]])}<h2>عوالم المعرفة</h2>${cards(A)}`}
+ scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
